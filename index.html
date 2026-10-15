@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JayaMal Marine</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#eef4ed;--card:#fff;--tx:#1a1a2e;--mu:#5d6781;--pr:#134074;--pr2:#dfe8f1;--bd:#d3dde2;--ok:#134074;--wn:#134074;--bad:#0B2545;--am:#8d99ae;--dk:#0b2545;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+button,a,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body{margin:0;font:16px/1.5 'DM Sans',system-ui,sans-serif;color:var(--tx);min-height:100vh;background:radial-gradient(700px 380px at 100% 0,rgba(19,64,116,.12),transparent 70%),radial-gradient(560px 320px at 0 55%,rgba(141,153,174,.18),transparent 70%),var(--bg);background-attachment:fixed}
+body.out{background:radial-gradient(circle at 88% 9%,rgba(141,153,174,.35) 0 90px,transparent 91px),radial-gradient(circle at 8% 40%,rgba(255,255,255,.07) 0 150px,transparent 151px),linear-gradient(160deg,#0b2545,#13315c 55%,#134074);background-attachment:fixed}
+body.out header{display:none}
+h2,h3,.lg b,.brand h1,.av,.ini{font-family:Fraunces,Georgia,serif}
+h2{margin:6px 0 14px;font-size:28px;font-weight:700;letter-spacing:-.01em}h3{margin:20px 0 8px;font-size:18px;font-weight:700;color:var(--pr)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 2px,transparent 2px 14px),linear-gradient(120deg,#0b2545,#13315c 60%,#134074);box-shadow:0 12px 30px -14px rgba(11,37,69,.7)}
+.top{display:flex;align-items:center;gap:8px;min-height:72px;padding:10px 16px}
+.lg{flex:1;min-width:0}.lg b{display:block;font-size:clamp(21px,6vw,28px);font-weight:800;line-height:1.05;color:#fff;white-space:nowrap}
+.lg span{display:block;margin-top:5px;font:700 10.5px 'DM Sans';letter-spacing:.36em;text-transform:uppercase;color:var(--am)}
+header .b.alt{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);min-height:38px;padding:7px 12px;font-size:13px;box-shadow:none}
+nav{display:flex}
+nav button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;min-width:0;padding:7px 2px;font:600 10.5px 'DM Sans';border:0;background:none;border-radius:14px;color:var(--mu)}
+nav button b{display:block;line-height:0;transition:.2s}nav button b svg{width:22px;height:22px}
+main{max-width:860px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(11,37,69,.05),0 16px 34px -20px rgba(11,37,69,.4);transition:transform .15s ease-out,box-shadow .2s}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer}.row:active{transform:scale(.985)}
+.row:hover{box-shadow:0 22px 40px -18px rgba(11,37,69,.5)}
+.row>b{flex:1;min-width:0;font:700 18px Fraunces,serif}
+.ini{flex:none;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:18px;font-weight:800;font-style:normal;color:#fff;background:linear-gradient(135deg,#134074,#0b2545);box-shadow:0 10px 18px -8px rgba(19,64,116,.7)}
+.rm{text-align:right}.rm small{display:block;font-size:11px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.06em}.rm span{font:800 19px Fraunces,serif;color:#0B2545;white-space:nowrap}
+.cn{flex:1;min-width:0}.cn b{font:700 17px Fraunces,serif}
+.bar{height:6px;border-radius:9px;background:#dde6e8;overflow:hidden;margin:7px 0}.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#134074,#8d99ae)}
+.chev{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--pr2);color:var(--pr);font-size:20px}
+.amt{font-weight:800;color:#0B2545;background:#E1EAF3;padding:6px 12px;border-radius:99px;white-space:nowrap}
+.mu{color:var(--mu)}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:12px}
+label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--mu);font-weight:700}
+input,select,textarea{font:inherit;font-size:16px;min-height:48px;padding:10px 12px;border:1.5px solid #cfd8e2;border-radius:14px;background:#fff;color:var(--tx);width:100%}
+textarea{min-height:80px}input:focus,select:focus,textarea:focus{outline:0;border-color:var(--pr);box-shadow:0 0 0 4px rgba(19,64,116,.15)}
+.b{min-height:48px;border:0;border-radius:14px;padding:11px 20px;font:700 15px 'DM Sans';color:#fff;cursor:pointer;background:linear-gradient(135deg,#134074,#13315c);box-shadow:0 12px 20px -10px rgba(19,64,116,.8)}
+.b:active{transform:scale(.97)}.b.alt{background:#fff;color:var(--pr);border:1.5px solid #c3d0e0;box-shadow:none}
+.b.ok{background:linear-gradient(135deg,#13315C,#0B2545)}.b.bad{background:linear-gradient(135deg,#13315C,#0B2545);box-shadow:0 12px 20px -10px rgba(11,37,69,.7)}
+.x{min-width:36px;min-height:36px;border:0;background:none;color:#5A6579;font-size:16px;cursor:pointer}
+.sc{overflow-x:auto;margin-bottom:8px}table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--bd);white-space:nowrap}th{background:#e4ecea;color:var(--mu);font-size:11px;text-transform:uppercase;letter-spacing:.06em}tr:nth-child(even) td{background:#f5f9f4}
+.th{width:44px;height:44px;object-fit:cover;border-radius:10px;display:block;margin-top:6px;cursor:zoom-in;border:1px solid var(--bd)}.th.big{width:100%;height:auto;max-width:420px;cursor:zoom-out}
+.tot{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.tot div{border-radius:18px;padding:12px 8px;text-align:center}.tot b{display:block;font:800 16px Fraunces,serif}.tot span{font-size:11px;font-weight:600;color:var(--mu)}
+.tot div:nth-child(1){background:#e4ebf3}.tot div:nth-child(2){background:#CFDCEB}.tot div:nth-child(2) b{color:var(--ok)}.tot div:nth-child(3){background:#0B2545}.tot div:nth-child(3) b{color:#fff}.tot div:nth-child(3) span{color:#8D99AE}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:99px;margin:2px 4px 2px 0}
+.pill.ok{background:#CFDCEB;color:var(--ok)}.pill.warn{background:transparent;color:var(--pr);border:1.5px solid #8D99AE}.pill.bad{background:#0B2545;color:#fff}
+details{margin:8px 0}summary{cursor:pointer;color:var(--pr);font-weight:700;padding:6px 0}
+.back{background:none;border:0;color:var(--pr);font:700 15px 'DM Sans';padding:0 0 8px;cursor:pointer}a{color:var(--pr)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14.5px}.kv span:nth-child(odd){color:var(--mu)}
+.note{font-size:12px;background:#E1EAF3;color:#13315C;padding:9px 12px;border-radius:12px;margin-bottom:14px}
+.ad{display:flex;align-items:center;justify-content:center;gap:10px;min-height:68px;padding:10px 14px;border:1.5px dashed var(--pr);border-radius:14px;color:var(--pr);cursor:pointer;background:#f2f6fa;margin-top:6px}
+.ad span{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px}.ad b{font-weight:700;color:var(--pr);font-size:13px}.ad svg{width:20px;height:20px}.ad .th{margin:0}
+.tile{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:12px;display:flex;flex-direction:column;align-items:flex-start}
+.tile small{color:var(--mu);font-weight:700}.tile p{margin:10px 0}.tile .th{width:100%;max-width:none;height:96px;margin:8px 0}.tile .th.big{height:auto}.tile .ad{padding:8px 16px;min-height:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.prof{display:flex;align-items:center;gap:14px}.prof h2{margin:0 0 2px}
+.av{position:relative;flex:none;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#8d99ae,#2b2d42);color:#fff;font-size:26px;font-weight:800;cursor:pointer;box-shadow:0 12px 20px -10px rgba(43,45,66,.8)}
+.av img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.av i{position:absolute;right:-2px;bottom:-2px;width:26px;height:26px;border-radius:50%;background:var(--pr);color:#fff;display:grid;place-items:center;border:2px solid #fff}.av i svg{width:13px;height:13px}
+.lw{max-width:430px;margin:0 auto;padding:5vh 0 40px}
+.art svg{width:100%;height:auto;display:block;margin-bottom:6px}.truck{animation:drive 3.2s ease-in-out infinite alternate}@keyframes drive{to{transform:translateX(10px)}}
+.brand{text-align:center;margin-bottom:22px}.brand h1{margin:0;font-size:clamp(44px,14vw,68px);font-weight:800;line-height:1;color:#fff;letter-spacing:-.02em}
+.brand p{display:inline-block;margin:14px 0 0;padding-top:12px;border-top:2px solid var(--am);font:700 14px 'DM Sans';letter-spacing:.42em;text-transform:uppercase;color:var(--am)}
+.lc{padding:20px;border-radius:28px;box-shadow:0 40px 70px -24px rgba(5,15,35,.8)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#e4ecea;padding:4px;border-radius:14px;margin-bottom:16px}
+.seg button{border:0;border-radius:11px;padding:12px;font:700 15px 'DM Sans';background:none;color:var(--mu);cursor:pointer}.seg button.on{background:linear-gradient(135deg,#134074,#13315c);color:#fff}
+.er{background:#E1EAF3;color:#0B2545;border-left:4px solid #0B2545;padding:10px 12px;border-radius:12px;margin-bottom:12px;font-weight:600;font-size:14px}
+.lc .g{grid-template-columns:1fr}.lc form .b{width:100%}.c{text-align:center;margin:14px 0 0}.c a{font-weight:700}
+@media(max-width:899px){
+header{position:static}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;gap:2px;padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.97);border-radius:24px 24px 0 0;box-shadow:0 -14px 34px -12px rgba(11,37,69,.35);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+nav button.on{color:var(--pr)}nav button.on b{background:linear-gradient(135deg,#134074,#0b2545);color:#fff;border-radius:13px;padding:6px 16px;box-shadow:0 10px 16px -8px rgba(19,64,116,.8)}
+main{padding:14px 14px calc(110px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:560px){.g{grid-template-columns:1fr}form .b{width:100%}.tot b{font-size:14px}}
+@media(min-width:900px){
+.top{padding:10px 28px}
+nav{position:fixed;left:0;top:calc(72px + env(safe-area-inset-top,0px));bottom:0;width:230px;flex-direction:column;gap:6px;padding:20px 14px;overflow-y:auto;background:linear-gradient(180deg,#0b2545,#13315c 65%,#134074)}
+nav button{flex-direction:row;justify-content:flex-start;flex:none;gap:12px;padding:13px 16px;font-size:15px;color:rgba(255,255,255,.82)}
+nav button:not(.on):hover{background:rgba(255,255,255,.12);color:#fff}nav button.on{background:#fff;color:var(--pr);box-shadow:0 14px 24px -12px rgba(0,0,0,.5)}
+main{max-width:1040px;margin:0 0 0 calc(230px + max(0px,(100vw - 1270px)/2));padding:28px 34px 70px}
+h2{font-size:34px}.g{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.tt{background:linear-gradient(135deg,#0B2545,#134074);color:#fff;border:0}.tt small{display:block;color:#8D99AE;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:11px}.tt b{font:800 28px Fraunces,Georgia,serif}
+.mb{display:flex;gap:8px;align-items:center;margin-bottom:12px}.mb input{flex:1}.mb .b{min-width:48px;padding:10px}
+header .b.alt{padding:6px 9px;font-size:12px;min-height:36px}.top{gap:6px}@media(max-width:480px){.lg b{font-size:clamp(17px,5vw,24px)}.lg span{letter-spacing:.24em}}
+</style></head><body>
+<header><div class="top"><div class="lg"><b>JayaMal Marine</b><span>(PVT) LTD</span></div><select id="role" style="display:none"></select><button class="b alt" id="bk">Backup</button><button class="b alt" id="rs">Restore</button><input type="file" id="rf" accept=".json" hidden><button class="b alt" id="lo">Log out</button></div><nav id="nav"></nav></header>
+<main id="m"></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),uid=()=>Math.random().toString(36).slice(2,9);
+const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const M=n=>n===''||n==null?'':Number(n).toLocaleString('en-LK'),L=n=>'LKR '+M(n||0);
+const Ph=v=>v?`<img class="th" ${im(v)}>`:'';
+function seed(){return{companies:[{id:'c1',name:'Lanka Tours (Pvt) Ltd',owner:'N. Perera',manager:'S. Silva',phones:'077 123 4567',location:'Colombo 03',done:false,hires:[{id:'h1',driver:'Kamal Fernando',from:'Negombo',to:'Kandy',charge:85000}],pays:[{id:'p1',date:'2026-10-02',amount:30000,type:'Cash',chq:''}]}],
+drivers:[{id:'d1',name:'Kamal Fernando',nic:'901234567V',licence:'B1234567',address:'Negombo',phones:'071 555 1234',trips:[{id:'t1',left:'2026-10-03',ret:'2026-10-05',from:'Negombo',to:'Kandy',advance:5000,salary:18000,paid:'2026-10-06'}]}],
+repairs:[],fuel:[],others:[],vehicles:[{id:'v1',vid:'V-001',num:'CAB-1234',type:'Van',fuel:'Diesel',revRenew:'2026-01-05',revExp:'2027-01-04',insRenew:'2026-02-01',insExp:'2026-11-20',odo:84500,nextSvc:'2026-10-25',nextKm:85000}]}}
+function load(){return{companies:[],drivers:[],repairs:[],fuel:[],others:[],vehicles:[]}}
+function save(){qsave()}
+let S=load(),view={p:'home',id:null},role=null;
+const FL={
+company:[['name','Company name'],['owner','Owner'],['manager','Manager (contact person)'],['phones','Contact numbers'],['location','Location']],
+hire:[['date','Hire date','date'],['driver','Driver','sel:drivers'],['from','From'],['to','To'],['charge','Charges (LKR)','number']],
+pay:[['date','Date','date'],['amount','Amount (LKR)','number'],['type','Cash / Cheque','sel:Cash,Cheque'],['chq','Cheque number'],['slip','Slip photo','photo']],
+driver:[['name','Name'],['nic','ID number'],['licence','Driving licence no.'],['address','Address'],['phones','Contact numbers'],['photo','Photo','photo'],['gs','G/S certificate photo','photo']],
+trip:[['left','Date left','date'],['ret','Date returned','date'],['from','From'],['to','To'],['advance','Advance (LKR)','number'],['salary','Salary (LKR)','number'],['paid','Salary paid date','date']],
+repair:[['veh','Vehicle number'],['date','Repair date','date'],['desc','Description'],['garage','Garage name'],['amount','Amount (LKR)','number'],['note','Note']],
+fuel:[['veh','Vehicle number'],['date','Date','date'],['litres','Fuel (litres)','number'],['amount','Amount (LKR)','number'],['km','Meter reading (KM)','number']],
+other:[['note','Note','area']],
+vehicle:[['vid','Vehicle ID'],['num','Vehicle number'],['type','Vehicle type','sel:Car,Van,Bus,Lorry,Cab'],['fuel','Fuel type','sel:Petrol,Diesel,Hybrid,Electric'],['revRenew','Revenue licence renewal','date'],['revExp','Revenue licence expiry','date'],['insRenew','Insurance renewal','date'],['insExp','Insurance expiry','date'],['book','Registration book photo','photo'],['odo','Current odometer (KM)','number'],['lastSvc','Last service date','date'],['lastKm','Last service odometer (KM)','number'],['lastCost','Last service cost (LKR)','number'],['place','Service place'],['nextSvc','Next service date','date'],['nextKm','Next service due KM','number'],['notes','Maintenance notes','area'],['photo','Vehicle photo','photo']]};
+function inp(f,v){const[k,l,t='text']=f;let i;
+if(t=='area')i=`<textarea name="${k}">${E(v)}</textarea>`;
+else if(t=='photo')i=`<div class="ad"><input type="file" name="${k}" accept="image/*" hidden>${Ph(v)}<span>${CAM}<b>${v?'Change photo':'Add photo'}</b></span></div>`;
+else if(t.startsWith('sel:')){const q=t.slice(4),o=q=='drivers'?S.drivers.map(d=>d.name):q.split(',');i=`<select name="${k}"><option value="">—</option>${o.map(x=>`<option${x==v?' selected':''}>${E(x)}</option>`).join('')}</select>`}
+else i=`<input name="${k}" type="${t}" value="${E(v)}">`;
+return`<label>${l}${i}</label>`}
+const form=(k,t,v={},btn='Add')=>`<form data-t="${t}"><div class="g">${FL[k].map(f=>inp(f,v[f[0]])).join('')}</div><button class="b">${btn}</button></form>`;
+const T=(rows,cols,k,ro)=>rows.length?`<div class="sc"><table><tr>${cols.map(c=>`<th>${c[1]}</th>`).join('')}${ro?'':'<th></th>'}</tr>${rows.map(r=>`<tr>${cols.map(c=>`<td>${c[2]?c[2](r[c[0]],r):E(r[c[0]]==null?'':r[c[0]])}</td>`).join('')}${ro?'':`<td><button class="x" data-d="${k}:${r.id}">✕</button></td>`}</tr>`).join('')}</table></div>`:'<p class="mu">Nothing added yet.</p>';
+const img=async f=>{const bl=await new Promise(r=>{const u=new Image;u.onload=()=>{const k=Math.min(1,1000/Math.max(u.width,u.height)),c=document.createElement('canvas');c.width=Math.round(u.width*k);c.height=Math.round(u.height*k);c.getContext('2d').drawImage(u,0,0,c.width,c.height);c.toBlob(r,'image/jpeg',.6)};u.onerror=()=>r(null);u.src=URL.createObjectURL(f)});return bl?await store(bl):''};
+const sum=(a,k)=>a.reduce((x,y)=>x+(+y[k]||0),0),total=c=>sum(c.hires,'charge'),paid=c=>sum(c.pays,'amount'),rem=c=>total(c)-paid(c);
+const cC=()=>S.companies.find(c=>c.id==view.id),cD=id=>S.drivers.find(d=>d.id==(id||view.id));
+const days=d=>d?Math.ceil((new Date(d)-new Date())/864e5):null;
+function pill(l,d){const n=days(d);if(n==null)return'';return`<span class="pill ${n<0?'bad':n<=30?'warn':'ok'}">${l}: ${d} (${n<0?'expired':n+' days'})</span>`}
+const ACT={
+company(o){const c={id:uid(),hires:[],pays:[],done:false,...o};S.companies.push(c);view={p:'company',id:c.id}},
+companyE(o){Object.assign(cC(),o)},
+hire(o){cC().hires.push({id:uid(),...o})},pay(o){cC().pays.push({id:uid(),...o})},
+driver(o){const d={id:uid(),trips:[],...o};S.drivers.push(d);if(role=='new'){role=d.id;view={p:'driver',id:d.id}}else view={p:'driver',id:d.id}},
+driverE(o){Object.assign(cD(),o)},trip(o){cD().trips.push({id:uid(),...o})},
+repair(o){S.repairs.push({id:uid(),...o})},fuel(o){S.fuel.push({id:uid(),...o})},other(o){S.others.push({id:uid(),...o})},
+vehicle(o){S.vehicles.push({id:uid(),...o})},vehicleE(o,id){Object.assign(S.vehicles.find(v=>v.id==id),o)}};
+const rm=(a,id)=>a.splice(a.findIndex(x=>x.id==id),1);
+const DEL={hire:id=>rm(cC().hires,id),pay:id=>rm(cC().pays,id),trip:id=>rm(cD().trips,id),repair:id=>rm(S.repairs,id),fuel:id=>rm(S.fuel,id),other:id=>rm(S.others,id),vehicle:id=>rm(S.vehicles,id)};
+function home(){const l=S.companies.filter(c=>!c.done);return`<h2>Pending payments</h2><div class="card tt"><small>Total pending from companies</small><b>${L(l.reduce((a,c)=>a+rem(c),0))}</b></div>${l.length?l.map(c=>`<div class="card row hc" data-go="company:${c.id}"><div class="ini">${ini(c.name)}</div><b>${E(c.name)}</b><div class="rm"><small>Remaining</small><span>${L(rem(c))}</span></div></div>`).join(''):'<p class="mu">All payments are complete.</p>'}`}
+function transport(){return`<h2>Transport</h2>${S.companies.map(c=>`<div class="card row co" data-go="company:${c.id}"><div class="ini">${ini(c.name)}</div><div class="cn"><b>${E(c.name)}</b><div class="bar"><i style="width:${pc(c)}%"></i></div><div class="mu">${c.hires.length} hire(s) · Charges ${L(total(c))}</div><div class="bar"><i style="width:${total(c)?Math.min(100,Math.round(paid(c)/total(c)*100)):0}%"></i></div></div>${c.done?'<span class="pill ok">✓ Complete</span>':`<span class="amt">${L(rem(c))}</span>`}</div>`).join('')}<details><summary>+ Add company</summary>${form('company','company',{},'Save company')}</details>`}
+function company(){const c=cC();if(!c)return transport();
+return`<button class="back" data-go="transport:">← Companies</button><h2>${E(c.name)} ${c.done?'<span class="pill ok">✓ Complete</span>':''}</h2>
+<div class="card"><div class="kv"><span>Owner</span><span>${E(c.owner)}</span><span>Manager</span><span>${E(c.manager)}</span><span>Contact</span><span>${E(c.phones)}</span><span>Location</span><span>${E(c.location)}</span></div><details><summary>Edit company details</summary>${form('company','companyE',c,'Update')}</details></div>
+<div class="hero"><small>Remaining to receive</small><strong>${L(rem(c))}</strong><div class="bar"><i style="width:${Math.min(100,total(c)?Math.round(paid(c)/total(c)*100):0)}%"></i></div><div class="hs"><span>Total charges<b>${L(total(c))}</b></span><span>Paid so far<b>${L(paid(c))}</b></span></div></div>
+<h3>Hires (drivers &amp; charges)</h3>${T(c.hires,[['date','Date'],['driver','Driver',(v)=>{const d=S.drivers.find(x=>x.name==v);return d?`<a href="#" data-go="driver:${d.id}" style="color:var(--pr)">${E(v)}</a>`:E(v)}],['from','From'],['to','To'],['charge','Charges',M]],'hire')}
+<details><summary>+ Add hire</summary>${form('hire','hire')}</details>
+<h3>Advance &amp; payments</h3>${T(c.pays,[['date','Date'],['amount','Amount',M],['type','Type',(v,r)=>v=='Cheque'?`Cheque · ${E(r.chq)}`:'Cash'],['slip','Slip',Ph]],'pay')}
+<details><summary>+ Add advance / payment</summary>${form('pay','pay')}</details>
+<p>${c.done?`<button class="b bad" data-done="${c.id}">Undo – mark as NOT complete</button>`:`<button class="b ok" data-done="${c.id}">✓ Payment complete</button>`}</p>`}
+function drivers(){return`<h2>Drivers</h2>${S.drivers.map(d=>`<div class="card row co" data-go="driver:${d.id}">${d.photo?`<img class="ini" src="${d.photo}">`:`<div class="ini">${ini(d.name)}</div>`}<div class="cn"><b>${E(d.name)}</b><div class="mu">${E(d.phones)}</div></div><span class="chev">›</span></div>`).join('')}<details><summary>+ Add driver</summary>${form('driver','driver',{},'Save driver')}</details>`}
+function driver(ro){const d=cD(ro&&role!='owner'?role:null);if(!d)return role=='owner'?drivers():'';
+return`${role=='owner'?'<button class="back" data-go="drivers:">← Drivers</button>':''}<div class="card prof">${av(d)}<div><h2>${E(d.name)}</h2><span class="mu">${E(d.phones)}</span></div></div><div class="card"><div class="kv" style="margin-top:8px"><span>ID number</span><span>${E(d.nic)}</span><span>Licence</span><span>${E(d.licence)}</span><span>Address</span><span>${E(d.address)}</span><span>Contact</span><span>${E(d.phones)}</span></div><details><summary>Edit profile</summary>${form('driver','driverE',d,'Update')}</details></div><div class="two">${tile('driver',d.id,'photo','Driver photo',d.photo)}${tile('driver',d.id,'gs','G/S certificate',d.gs)}</div>
+<div class="tot"><div><b>${L(sum(d.trips,'advance'))}</b><span>Advances</span></div><div><b>${L(sum(d.trips,'salary'))}</b><span>Salary</span></div><div><b>${d.trips.length}</b><span>Trips</span></div></div>
+<h3>Trips, advance &amp; salary</h3>${T(d.trips,[['left','Left'],['ret','Returned'],['from','From'],['to','To'],['advance','Advance',M],['salary','Salary',M],['paid','Salary paid']],'trip',role!='owner')}
+${role=='owner'?`<details><summary>+ Add trip / salary</summary>${form('trip','trip')}</details>`:''}`}
+function vehicles(){return`<h2>Vehicles</h2>${S.vehicles.map(v=>{const r=S.repairs.filter(x=>x.veh==v.num),f=S.fuel.filter(x=>x.veh==v.num),due=(days(v.nextSvc)!=null&&days(v.nextSvc)<=14)||(+v.odo&&+v.nextKm&&+v.odo>=+v.nextKm-500);
+return`<div class="card"><div class="row" style="cursor:default;justify-content:flex-start;gap:12px"><div class="ini">${ic('vehicles')}</div><div style="flex:1"><b>${E(v.num)}</b> <span class="mu">${E(v.vid)} · ${E(v.type)} · ${E(v.fuel)}</span></div><button class="x" data-d="vehicle:${v.id}">✕</button></div>
+<div>${pill('Revenue licence',v.revExp)}${pill('Insurance',v.insExp)}${due?'<span class="pill bad">Service due</span>':''}</div>
+<div class="tot"><div><b>${L(sum(r,'amount'))}</b><span>Repairs</span></div><div><b>${L(sum(f,'amount'))}</b><span>Fuel</span></div><div><b>${M(sum(f,'litres'))} L</b><span>Fuel litres</span></div></div>
+<div class="mu" style="font-size:13px">Odometer ${M(v.odo)} KM · Last service ${E(v.lastSvc)} (${L(v.lastCost)}) · Next ${E(v.nextSvc)} / ${M(v.nextKm)} KM</div><div class="two">${tile('vehicle',v.id,'photo','Vehicle photo',v.photo)}${tile('vehicle',v.id,'book','Registration book',v.book)}</div>
+<details><summary>View / edit all details</summary>${form('vehicle','vehicleE:'+v.id,v,'Update')}</details></div>`}).join('')}<details><summary>+ Add vehicle</summary>${form('vehicle','vehicle',{},'Save vehicle')}</details>`}
+const srt=a=>[...a].sort((x,y)=>(y.date||'')>(x.date||'')?1:-1);
+const repair=()=>`<h2>Repair</h2><details open><summary>+ Add repair</summary>${form('repair','repair')}</details>${T(srt(S.repairs),[['veh','Vehicle'],['date','Date'],['desc','Description'],['garage','Garage'],['amount','Amount',M],['note','Note']],'repair')}<p><b>Total: ${L(sum(S.repairs,'amount'))}</b></p>`;
+const fuel=()=>`<h2>Fuel</h2><details open><summary>+ Add fuel</summary>${form('fuel','fuel')}</details>${T(srt(S.fuel),[['veh','Vehicle'],['date','Date'],['litres','Litres'],['amount','Amount',M],['km','Meter (KM)',M]],'fuel')}<p><b>Total: ${L(sum(S.fuel,'amount'))}</b></p>`;
+const others=()=>`<h2>Others</h2>${form('other','other')}${T(S.others,[['note','Note',v=>`<span style="white-space:normal">${E(v)}</span>`]],'other')}`;
+
+let mo=new Date().toISOString().slice(0,7);
+const inM=d=>d&&String(d).slice(0,7)==mo;
+function summary(){
+const pend=S.companies.filter(c=>!c.done).reduce((a,c)=>a+rem(c),0);
+const R=S.companies.map(c=>({n:c.name,ch:sum(c.hires.filter(h=>inM(h.date)),'charge'),rc:sum(c.pays.filter(p=>inM(p.date)),'amount'),rm:c.done?0:rem(c)}));
+const tR={n:'Total',ch:sum(R,'ch'),rc:sum(R,'rc'),rm:sum(R,'rm')};
+const D=S.drivers.map(d=>{const t=d.trips.filter(x=>inM(x.left));return{n:d.name,c:t.length,ad:sum(t,'advance'),sa:sum(t,'salary'),pd:sum(d.trips.filter(x=>inM(x.paid)),'salary')}});
+const tD={n:'Total',c:sum(D,'c'),ad:sum(D,'ad'),sa:sum(D,'sa'),pd:sum(D,'pd')};
+const rp=S.repairs.filter(x=>inM(x.date)),fu=S.fuel.filter(x=>inM(x.date));
+const mn=new Date(mo+'-01').toLocaleString('en',{month:'long',year:'numeric'});
+return`<h2>Monthly summary</h2><div class="mb"><button class="b alt" data-mo="-1">&lsaquo;</button><input type="month" id="mo" value="${mo}"><button class="b alt" data-mo="1">&rsaquo;</button></div>
+<div class="tot"><div><b>${L(tR.ch)}</b><span>Charged in ${mn}</span></div><div><b>${L(tR.rc)}</b><span>Received in ${mn}</span></div><div><b>${L(pend)}</b><span>Pending now (all companies)</span></div></div>
+<h3>Transport</h3>${T(R.concat(tR),[['n','Company'],['ch','Charges',M],['rc','Received',M],['rm','Still to receive',M]],'x',true)}
+<h3>Drivers</h3>${T(D.concat(tD),[['n','Driver'],['c','Trips'],['ad','Advances',M],['sa','Salary',M],['pd','Salary paid',M]],'x',true)}
+<h3>Repair</h3><div class="tot"><div><b>${rp.length}</b><span>Repairs</span></div><div><b>${L(sum(rp,'amount'))}</b><span>Total cost</span></div><div><b>${S.vehicles.length}</b><span>Vehicles</span></div></div>
+<h3>Fuel</h3><div class="tot"><div><b>${fu.length}</b><span>Fill-ups</span></div><div><b>${M(sum(fu,'litres'))} L</b><span>Litres</span></div><div><b>${L(sum(fu,'amount'))}</b><span>Total cost</span></div></div><div class="card" id="sf"></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mo]');if(b){const[y,m]=mo.split('-').map(Number),d=new Date(y,m-1+Number(b.dataset.mo),1);mo=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');render()}});
+document.addEventListener('change',e=>{if(e.target.id=='mo'&&e.target.value){mo=e.target.value;render()}});
+const PG={home,transport,company,drivers,driver:()=>driver(),vehicles,repair,fuel,summary,others};
+const _dr=PG.drivers,_hm=PG.home;
+PG.drivers=()=>{const P=S.drivers.filter(d=>d.approved===false),all=S.drivers;S.drivers=all.filter(d=>d.approved!==false);const h=_dr();S.drivers=all;
+return(P.length?`<h2>Waiting for approval</h2>${P.map(d=>`<div class="card"><b>${E(d.name)}</b><div class="mu">${E(d.phones)} &middot; ID ${E(d.nic)} &middot; username ${E(d.user)}</div><p><button class="b ok" data-ap="${d.id}">Approve</button> <button class="b bad" data-rj="${d.id}">Reject</button></p></div>`).join('')}`:'')+h};
+PG.home=()=>{const n=S.drivers.filter(d=>d.approved===false).length;return(n?`<div class="card row" data-go="drivers:"><b>${n} driver${n>1?'s':''} waiting for approval</b><span class="chev">&rsaquo;</span></div>`:'')+_hm()};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-ap],[data-rj]');if(!a)return;const id=a.dataset.ap||a.dataset.rj,d=S.drivers.find(x=>x.id==id);if(!d)return;if(a.dataset.ap)d.approved=true;else S.drivers=S.drivers.filter(x=>x.id!=id);save();render()});
+
+const TABS=[['home','Home','🏠'],['transport','Transport','🚚'],['drivers','Drivers','👤'],['vehicles','Vehicles','🚐'],['repair','Repair','🔧'],['fuel','Fuel','⛽'],['summary','Summary',''],['others','Others','📝']];
+const IC={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',transport:'<path d="M2 6h11v10H2zM13 9h5l3 3v4h-8z"/><circle cx="6.5" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/>',drivers:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',vehicles:'<path d="M4 16l1.6-5a2 2 0 0 1 1.9-1.4h9a2 2 0 0 1 1.9 1.4L20 16v3H4zM4 16h16"/><circle cx="8" cy="16" r="1"/><circle cx="16" cy="16" r="1"/>',repair:'<path d="M21 7a5 5 0 0 1-7 4.6L6 19.6a2 2 0 0 1-2.8-2.8L11.2 9A5 5 0 0 1 16 2.2L12.8 5.4 15 7.6z"/>',fuel:'<path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M4 21h10M14 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3M7 8h4"/>',summary:'<path d="M5 20V11M12 20V4M19 20v-6"/>',others:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/>'};
+const ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${IC[k]||''}</svg>`;
+let lg='owner',er='';
+const H=async s=>{try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('jm|'+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=5381;for(const c of 'jm|'+s)h=(h*33^c.charCodeAt(0))>>>0;return'x'+h}};
+const setRole=r=>{role=r;try{sessionStorage.setItem('jmr',r||'')}catch(e){}};
+function loginHtml(){const own=!!(S.auth&&S.auth.owner);
+return`<div class="lw"><div class="art">${ART}</div><div class="brand"><h1>JayaMal Marine</h1><p>(PVT) LTD</p></div><div class="card lc"><div class="seg"><button data-lg="owner" class="${lg=='owner'?'on':''}">Owner</button><button data-lg="driver" class="${lg!='owner'?'on':''}">Driver</button></div>${er?`<div class="er">${E(er)}</div>`:''}
+${lg=='owner'?`<form data-l="owner"><div class="g"><label>Email<input type="email" name="email" required autocomplete="username"></label><label>Password<input type="password" name="pw" required autocomplete="current-password"></label></div><button class="b">Log in</button></form>`:lg=='driver'?`<form data-l="driver"><div class="g"><label>Username<input name="u" required autocapitalize="none"></label><label>Password<input type="password" name="pw" required></label></div><button class="b">Log in</button><p class="mu c">New driver? <a href="#" data-lg="sign">Create your profile</a></p></form>`:`<form data-l="sign"><div class="g"><label>Username<input name="u" required autocapitalize="none"></label><label>Password<input type="password" name="pw" required minlength="4"></label>${FL.driver.map(f=>inp(f,'')).join('')}</div><button class="b">Create profile and enter</button><p class="mu c"><a href="#" data-lg="driver">Back to log in</a></p></form>`}</div></div>`}
+function render(){if(role&&role!='owner'&&!S.drivers.some(d=>d.id==role))setRole(null);document.body.classList.toggle('out',!role);if(!role){$('#m').innerHTML=loginHtml();return}
+$('#role').innerHTML='<option value="owner">👤 Owner</option>'+S.drivers.map(d=>`<option value="${d.id}"${role==d.id?' selected':''}>🚐 ${E(d.name)}</option>`).join('')+`<option value="new"${role=='new'?' selected':''}>➕ New driver sign-up</option>`;
+$('#role').value=role;
+const own=role=='owner';
+$('#nav').innerHTML=own?TABS.map(t=>`<button data-p="${t[0]}" class="${(view.p==t[0]||(t[0]=='transport'&&view.p=='company')||(t[0]=='drivers'&&view.p=='driver'))?'on':''}"><b>${ic(t[0])}</b><span>${t[1]}</span></button>`).join(''):`<button class="on"><b>${ic('drivers')}</b><span>My profile</span></button>`;
+let h;
+if(own)h=PG[view.p]();else if(role=='new')h=`<h2>Create your profile</h2><div class="card">${form('driver','driver',{},'Create profile')}</div>`;else h=driver(true);
+$('#m').innerHTML=h}
+document.addEventListener('click',e=>{const t=e.target,g=t.closest('[data-go]'),d=t.closest('[data-d]'),p=t.closest('[data-p]'),dn=t.closest('[data-done]');
+if(t.classList.contains('th')){t.classList.toggle('big');return}
+if(g){e.preventDefault();const[a,b]=g.dataset.go.split(':');view={p:a,id:b||null};render();scrollTo(0,0)}
+else if(d){const[k,id]=d.dataset.d.split(':');DEL[k](id);save();render()}
+else if(p){view={p:p.dataset.p,id:null};render()}
+else if(dn){const c=S.companies.find(x=>x.id==dn.dataset.done);c.done=!c.done;save();view={p:c.done?'transport':'company',id:c.id};if(c.done)view.id=null;render();scrollTo(0,0)}});
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,t=f.dataset.t;if(!t)return;const o={};
+for(const el of f.elements){if(!el.name)continue;if(el.type=='file'){if(el.files[0])o[el.name]=await img(el.files[0])}else o[el.name]=el.value}
+const[n,id]=t.split(':');ACT[n](o,id);save();render()});
+$('#role').addEventListener('change',e=>{role=e.target.value;view={p:'home',id:null};render()});
+$('#bk').addEventListener('click',async()=>{try{const d=window.claude&&await claude.use('downloads');if(d)await d.save({filename:'jayamal-marine-backup.json',data:JSON.stringify(S,null,1)})}catch(err){}});
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.row.card');if(!c||e.pointerType=='touch')return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(800px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateZ(6px)`});
+document.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.closest('.row.card');if(c)c.style.transform=''});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-lg]');if(a){e.preventDefault();lg=a.dataset.lg;er='';render()}});
+$('#lo').addEventListener('click',()=>{setRole(null);er='';lg='owner';render();scrollTo(0,0)});
+
+const SB_URL='https://kkhqdhuohzojgnbgucgz.supabase.co',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtraHFkaHVvaHpvamduYmd1Y2d6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIwNDc1MDQsImV4cCI6MjEwNzYyMzUwNH0.2vyBbn2yxSQkqXFY7kloQBia_Sf5usJCqF1tMpNYysw';
+let sb,ver=0,tm;
+const blank=()=>({companies:[],drivers:[],repairs:[],fuel:[],others:[],vehicles:[]});
+function qsave(){if(!sb||!role)return;clearTimeout(tm);tm=setTimeout(push,500)}
+async function push(){
+if(role=='owner'){const{data,error}=await sb.from('app_data').update({data:S,version:ver+1}).eq('id',1).eq('version',ver).select('version');
+if(error)alert('Save failed: '+error.message);else if(!data.length){alert('Data was changed on another device. Loading the latest data.');await pull();render()}else ver=data[0].version}
+else{const d=S.drivers[0];if(!d)return;const p={...d};['trips','id','uid','ph','approved'].forEach(k=>delete p[k]);const{error}=await sb.rpc('driver_update',{p});if(error)alert('Save failed: '+error.message)}}
+async function pull(){
+const{data:o}=await sb.rpc('is_owner');
+if(o){const{data}=await sb.from('app_data').select('data,version').eq('id',1).maybeSingle();S={...blank(),...((data&&data.data)||{})};ver=data?data.version:0;if(!data)await sb.from('app_data').insert({id:1,data:S,version:0});setRole('owner');return true}
+const{data:d}=await sb.rpc('driver_me');if(d){if(d.approved===false){await sb.auth.signOut();er='Your profile is waiting for the owner to approve it. You can log in after approval.';return false}S={...blank(),drivers:[d]};setRole(d.id);return true}return false}
+async function boot(){
+if(!window.supabase||SB_URL.startsWith('PASTE')){document.body.classList.add('out');$('#m').innerHTML='<div class="lw"><div class="card lc"><h2>Setup needed</h2><p class="mu">Open index.html and paste your Supabase URL and anon key at the top of the script (see README.md).</p></div></div>';return}
+sb=supabase.createClient(SB_URL,SB_KEY);
+const{data:{session}}=await sb.auth.getSession();
+if(session&&await pull()){render();return}
+setRole(null);render()}
+document.addEventListener('submit',async e=>{const f=e.target,l=f.dataset.l;if(!l)return;e.preventDefault();const o={};
+for(const el of f.elements){if(!el.name)continue;if(el.type=='file'){if(el.files[0])o[el.name]=await img(el.files[0])}else o[el.name]=el.value}
+er='';if(!sb)return;
+const un=(o.u||'').trim().toLowerCase().replace(/[^a-z0-9._-]/g,''),em=l=='owner'?(o.email||'').trim():un+'@drivers.jayamal.app';
+if(l=='sign'){if(!un)er='Enter a username.';else{const{error}=await sb.auth.signUp({email:em,password:o.pw});if(error)er=error.message;else{const p={...o,user:un};['pw','u'].forEach(k=>delete p[k]);for(const k of['photo','gs'])if(p[k]&&p[k].startsWith('data:'))p[k]=await store(await(await fetch(p[k])).blob());const{error:e2}=await sb.rpc('driver_signup',{p});if(e2)er=e2.message}}}
+else{const{error}=await sb.auth.signInWithPassword({email:em,password:o.pw});if(error)er='Wrong login details.'}
+if(!er&&!(await pull()))er=er||'This account has no access yet.';
+view={p:'home',id:null};render()});
+$('#lo').addEventListener('click',()=>{if(sb)sb.auth.signOut()});
+$('#bk').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='jayamal-marine-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click()});
+
+const ini=n=>(n||'?').replace(/[^A-Za-z ]/g,'').split(' ').filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase()||'?';
+const pc=c=>total(c)?Math.min(100,Math.round(paid(c)/total(c)*100)):0;
+const ART=`<svg viewBox="0 0 420 150" xmlns="http://www.w3.org/2000/svg"><circle cx="340" cy="34" r="17" fill="#eef4ed" fill-opacity=".9"/><g fill="#fff" fill-opacity=".11"><rect x="10" y="62" width="34" height="68"/><rect x="50" y="38" width="28" height="92"/><rect x="84" y="72" width="40" height="58"/><rect x="300" y="56" width="30" height="74"/><rect x="336" y="74" width="38" height="56"/><rect x="380" y="46" width="30" height="84"/></g><rect y="128" width="420" height="22" fill="#0b2545" fill-opacity=".5"/><path d="M0 139h420" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-dasharray="14 12"/><g class="truck"><rect x="110" y="80" width="130" height="48" rx="6" fill="#fff"/><rect x="110" y="108" width="130" height="8" fill="#134074"/><text x="175" y="101" text-anchor="middle" font-family="Sora,sans-serif" font-weight="800" font-size="13" fill="#0b2545">JayaMal Marine</text><path d="M244 94h27l17 19v15h-44z" fill="#8d99ae"/><path d="M252 100h15l10 12h-25z" fill="#dfe8f1"/><g fill="#0b2545" stroke="#fff" stroke-width="3"><circle cx="140" cy="130" r="9"/><circle cx="190" cy="130" r="9"/><circle cx="262" cy="130" r="9"/></g></g></svg>`;
+const CAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+const av=d=>`<label class="av">${d.photo?`<img ${im(d.photo)}>`:E((d.name||'?').split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase())}<input type="file" accept="image/*" hidden data-up="driver:${d.id}:photo"><i>${CAM}</i></label>`;
+const tile=(k,id,f,l,v)=>`<div class="tile"><small>${l}</small>${v?Ph(v):'<p class="mu">No photo yet</p>'}<label class="ad"><input type="file" accept="image/*" hidden data-up="${k}:${id}:${f}"><span>${CAM}<b>${v?'Change photo':'Add photo'}</b></span></label></div>`;
+document.addEventListener('change',async e=>{const el=e.target;if(el.type!='file'||!el.files[0])return;if(el.dataset.up){const[k,id,f]=el.dataset.up.split(':'),v=await img(el.files[0]),t=(k=='driver'?S.drivers:S.vehicles).find(x=>x.id==id);if(t&&v){t[f]=v;save();render()}}else{const b=el.closest('.ad b,.ad');const s=el.closest('.ad');if(s){const n=s.querySelector('b');if(n)n.textContent='Selected: '+el.files[0].name.slice(0,16)}}});
+const PHX='data:image/gif;base64,R0lGODlhAQABAAAAACw=',sig={};
+const im=v=>String(v).startsWith('data:')?`src="${v}"`:`data-p="${v}" src="${PHX}"`;
+setInterval(()=>{for(const k in sig)delete sig[k]},3000000);
+async function store(bl){if(!sb)return'';const{data:{session}}=await sb.auth.getSession();
+if(!session)return await new Promise(r=>{const fr=new FileReader;fr.onload=()=>r(fr.result);fr.readAsDataURL(bl)});
+const p=session.user.id+'/'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)+'.jpg';
+const{error}=await sb.storage.from('photos').upload(p,bl,{contentType:'image/jpeg'});
+if(error){alert('Photo upload failed: '+error.message);return''}return p}
+async function hydrate(){if(!sb)return;const els=[...document.querySelectorAll('img[data-p]')],need=[...new Set(els.map(e=>e.dataset.p))].filter(p=>!sig[p]);
+if(need.length){const{data}=await sb.storage.from('photos').createSignedUrls(need,3600);(data||[]).forEach(x=>{if(x.signedUrl)sig[x.path]=x.signedUrl})}
+els.forEach(e=>{if(sig[e.dataset.p])e.src=sig[e.dataset.p]})}
+async function listAll(){const st=sb.storage.from('photos'),{data:r}=await st.list('',{limit:1000});const out=[];
+for(const d of r||[]){if(d.id){out.push({...d,path:d.name});continue}const{data:fs}=await st.list(d.name,{limit:1000});for(const x of fs||[])out.push({...x,path:d.name+'/'+x.name})}return out}
+async function safety(){const el=$('#sf');if(!el||role!='owner')return;
+el.innerHTML='<h3 style="margin-top:0">Data safety</h3><p class="mu" id="sm">Checking photo storage...</p><div class="g"><button class="b alt" id="zp">Download all photos (.zip)</button><button class="b alt" id="cl">Clean unused photos</button></div><label>Restore point (your data as it was at the start of that day)<select id="rp"></select></label><p><button class="b bad" id="rr">Restore this day</button></p>';
+const{data:bk}=await sb.from('app_backups').select('day').order('day',{ascending:false});
+$('#rp').innerHTML=(bk||[]).map(x=>`<option>${x.day}</option>`).join('')||'<option value="">No restore points yet</option>';
+const fl=await listAll(),mb=fl.reduce((a,x)=>a+((x.metadata&&x.metadata.size)||0),0)/1048576;
+$('#sm').textContent=`${fl.length} photos use ${mb.toFixed(1)} MB of the 1,024 MB free photo storage (${(mb/10.24).toFixed(1)}%).`;
+$('#zp').onclick=async()=>{const z=new JSZip(),st=sb.storage.from('photos');let i=0;for(const f of fl){$('#sm').textContent=`Downloading ${++i} / ${fl.length} ...`;const{data}=await st.download(f.path);if(data)z.file(f.path.replace('/','_'),data)}
+const a=document.createElement('a');a.href=URL.createObjectURL(await z.generateAsync({type:'blob'}));a.download='jayamal-photos-'+new Date().toISOString().slice(0,10)+'.zip';a.click();$('#sm').textContent='Photos zip downloaded.'};
+$('#cl').onclick=async()=>{const used=new Set(JSON.stringify(S).match(/[0-9a-f-]{36}\/[^"]+?\.jpg/g)||[]),old=fl.filter(f=>!used.has(f.path)&&Date.now()-new Date(f.created_at)>36e5);
+if(!old.length){alert('No unused photos found.');return}if(!confirm('Delete '+old.length+' unused photos?'))return;await sb.storage.from('photos').remove(old.map(f=>f.path));safety()};
+$('#rr').onclick=async()=>{const day=$('#rp').value;if(!day)return;if(!confirm('Replace ALL current data with the data from the start of '+day+'?'))return;
+const{data}=await sb.from('app_backups').select('data').eq('day',day).single();if(data){S={...blank(),...data.data};save();render()}}}
+{const _r=render;render=function(){_r();hydrate();safety()}}
+$('#rs').addEventListener('click',()=>$('#rf').click());
+$('#rf').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d.companies||!d.drivers)throw 0;if(!confirm('Replace ALL current data with this backup file?'))return;S={...blank(),...d};save();render()}catch(x){alert('This is not a valid backup file.')}e.target.value=''});
+
+boot();
+</script></body></html>
