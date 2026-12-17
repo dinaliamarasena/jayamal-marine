@@ -107,7 +107,7 @@ function save(){qsave()}
 let S=load(),view={p:'home',id:null},role=null;
 const FL={
 company:[['name','Company name'],['owner','Owner'],['manager','Manager (contact person)'],['phones','Contact numbers'],['location','Location']],
-hire:[['date','Hire date','date'],['driver','Driver','sel:drivers'],['from','From'],['to','To'],['charge','Charges (LKR)','number']],
+hire:[['date','Hire date','date'],['driver','Driver','sel:drivers'],['veh','Vehicle','sel:vehicles'],['from','From'],['to','To'],['charge','Charges (LKR)','number']],
 pay:[['date','Date','date'],['amount','Amount (LKR)','number'],['type','Cash / Cheque','sel:Cash,Cheque'],['chq','Cheque number'],['slip','Slip photo','photo']],
 driver:[['name','Name'],['nic','ID number'],['licence','Driving licence no.'],['address','Address'],['phones','Contact numbers'],['photo','Photo','photo'],['gs','G/S certificate photo','photo']],
 trip:[['left','Date left','date'],['ret','Date returned','date'],['from','From'],['to','To'],['advance','Advance (LKR)','number'],['salary','Salary (LKR)','number'],['paid','Salary paid date','date']],
@@ -118,7 +118,7 @@ vehicle:[['vid','Vehicle ID'],['num','Vehicle number'],['type','Vehicle type','s
 function inp(f,v){const[k,l,t='text']=f;let i;
 if(t=='area')i=`<textarea name="${k}">${E(v)}</textarea>`;
 else if(t=='photo')i=`<div class="ad"><input type="file" name="${k}" accept="image/*" hidden>${Ph(v)}<span>${CAM}<b>${v?'Change photo':'Add photo'}</b></span></div>`;
-else if(t.startsWith('sel:')){const q=t.slice(4),o=q=='drivers'?S.drivers.map(d=>d.name):q.split(',');i=`<select name="${k}"><option value="">—</option>${o.map(x=>`<option${x==v?' selected':''}>${E(x)}</option>`).join('')}</select>`}
+else if(t.startsWith('sel:')){const q=t.slice(4),o=q=='drivers'?S.drivers.map(d=>d.name):q=='vehicles'?S.vehicles.map(v=>v.num):q.split(',');i=`<select name="${k}"><option value="">—</option>${o.map(x=>`<option${x==v?' selected':''}>${E(x)}</option>`).join('')}</select>`}
 else i=`<input name="${k}" type="${t}" value="${E(v)}">`;
 return`<label>${l}${i}</label>`}
 const form=(k,t,v={},btn='Add')=>`<form data-t="${t}"><div class="g">${FL[k].map(f=>inp(f,v[f[0]])).join('')}</div><button class="b">${btn}</button></form>`;
@@ -144,7 +144,7 @@ function company(){const c=cC();if(!c)return transport();
 return`<button class="back" data-go="transport:">← Companies</button><h2>${E(c.name)} ${c.done?'<span class="pill ok">✓ Complete</span>':''}</h2>
 <div class="card"><div class="kv"><span>Owner</span><span>${E(c.owner)}</span><span>Manager</span><span>${E(c.manager)}</span><span>Contact</span><span>${E(c.phones)}</span><span>Location</span><span>${E(c.location)}</span></div><details><summary>Edit company details</summary>${form('company','companyE',c,'Update')}</details></div>
 <div class="hero"><small>Remaining to receive</small><strong>${L(rem(c))}</strong><div class="bar"><i style="width:${Math.min(100,total(c)?Math.round(paid(c)/total(c)*100):0)}%"></i></div><div class="hs"><span>Total charges<b>${L(total(c))}</b></span><span>Paid so far<b>${L(paid(c))}</b></span></div></div>
-<h3>Hires (drivers &amp; charges)</h3>${T(c.hires,[['date','Date'],['driver','Driver',(v)=>{const d=S.drivers.find(x=>x.name==v);return d?`<a href="#" data-go="driver:${d.id}" style="color:var(--pr)">${E(v)}</a>`:E(v)}],['from','From'],['to','To'],['charge','Charges',M]],'hire')}
+<h3>Hires (drivers &amp; charges)</h3>${T(c.hires,[['date','Date'],['driver','Driver',(v)=>{const d=S.drivers.find(x=>x.name==v);return d?`<a href="#" data-go="driver:${d.id}" style="color:var(--pr)">${E(v)}</a>`:E(v)}],['veh','Vehicle',(v,r)=>v?E(v):`<select data-hv="${r.id}"><option value="">Set vehicle</option>${S.vehicles.map(x=>`<option>${E(x.num)}</option>`).join('')}</select>`],['from','From'],['to','To'],['charge','Charges',M]],'hire')}
 <details><summary>+ Add hire</summary>${form('hire','hire')}</details>
 <h3>Advance &amp; payments</h3>${T(c.pays,[['date','Date'],['amount','Amount',M],['type','Type',(v,r)=>v=='Cheque'?`Cheque · ${E(r.chq)}`:'Cash'],['slip','Slip',Ph]],'pay')}
 <details><summary>+ Add advance / payment</summary>${form('pay','pay')}</details>
@@ -160,7 +160,7 @@ return`<div class="card"><div class="row" style="cursor:default;justify-content:
 <div>${pill('Revenue licence',v.revExp)}${pill('Insurance',v.insExp)}${due?'<span class="pill bad">Service due</span>':''}</div>
 <div class="tot"><div><b>${L(sum(r,'amount'))}</b><span>Repairs</span></div><div><b>${L(sum(f,'amount'))}</b><span>Fuel</span></div><div><b>${M(sum(f,'litres'))} L</b><span>Fuel litres</span></div></div>
 <div class="mu" style="font-size:13px">Odometer ${M(v.odo)} KM · Last service ${E(v.lastSvc)} (${L(v.lastCost)}) · Next ${E(v.nextSvc)} / ${M(v.nextKm)} KM</div><div class="two">${tile('vehicle',v.id,'photo','Vehicle photo',v.photo)}${tile('vehicle',v.id,'book','Registration book',v.book)}</div>
-<details><summary>View / edit all details</summary>${form('vehicle','vehicleE:'+v.id,v,'Update')}</details></div>`}).join('')}<details><summary>+ Add vehicle</summary>${form('vehicle','vehicle',{},'Save vehicle')}</details>`}
+${(()=>{const t=S.companies.flatMap(c=>c.hires.filter(h=>h.veh==v.num).map(h=>({...h,co:c.name})));return`<details><summary>Trips (${t.length}) | LKR ${M(sum(t,'charge'))}</summary>${T(t,[['date','Date'],['co','Company'],['driver','Driver'],['from','From'],['to','To'],['charge','Charges',M]],'x',true)}</details>`})()}<details><summary>View / edit all details</summary>${form('vehicle','vehicleE:'+v.id,v,'Update')}</details></div>`}).join('')}<details><summary>+ Add vehicle</summary>${form('vehicle','vehicle',{},'Save vehicle')}</details>`}
 const srt=a=>[...a].sort((x,y)=>(y.date||'')>(x.date||'')?1:-1);
 const repair=()=>`<h2>Repair</h2><details open><summary>+ Add repair</summary>${form('repair','repair')}</details>${T(srt(S.repairs),[['veh','Vehicle'],['date','Date'],['desc','Description'],['garage','Garage'],['amount','Amount',M],['note','Note']],'repair')}<p><b>Total: ${L(sum(S.repairs,'amount'))}</b></p>`;
 const fuel=()=>`<h2>Fuel</h2><details open><summary>+ Add fuel</summary>${form('fuel','fuel')}</details>${T(srt(S.fuel),[['veh','Vehicle'],['date','Date'],['litres','Litres'],['amount','Amount',M],['km','Meter (KM)',M]],'fuel')}<p><b>Total: ${L(sum(S.fuel,'amount'))}</b></p>`;
@@ -174,12 +174,14 @@ const R=S.companies.map(c=>({n:c.name,ch:sum(c.hires.filter(h=>inM(h.date)),'cha
 const tR={n:'Total',ch:sum(R,'ch'),rc:sum(R,'rc'),rm:sum(R,'rm')};
 const D=S.drivers.map(d=>{const t=d.trips.filter(x=>inM(x.left));return{n:d.name,c:t.length,ad:sum(t,'advance'),sa:sum(t,'salary'),pd:sum(d.trips.filter(x=>inM(x.paid)),'salary')}});
 const tD={n:'Total',c:sum(D,'c'),ad:sum(D,'ad'),sa:sum(D,'sa'),pd:sum(D,'pd')};
+const allH=S.companies.flatMap(c=>c.hires.map(h=>({...h,co:c.name})));const V=S.vehicles.map(v=>{const t=allH.filter(h=>h.veh==v.num&&inM(h.date));return{n:v.num,c:t.length,ch:sum(t,'charge')}});const tV={n:'Total',c:sum(V,'c'),ch:sum(V,'ch')};
 const rp=S.repairs.filter(x=>inM(x.date)),fu=S.fuel.filter(x=>inM(x.date));
 const mn=new Date(mo+'-01').toLocaleString('en',{month:'long',year:'numeric'});
 return`<h2>Monthly summary</h2><div class="mb"><button class="b alt" data-mo="-1">&lsaquo;</button><input type="month" id="mo" value="${mo}"><button class="b alt" data-mo="1">&rsaquo;</button></div>
 <div class="tot"><div><b>${L(tR.ch)}</b><span>Charged in ${mn}</span></div><div><b>${L(tR.rc)}</b><span>Received in ${mn}</span></div><div><b>${L(pend)}</b><span>Pending now (all companies)</span></div></div>
 <h3>Transport</h3>${T(R.concat(tR),[['n','Company'],['ch','Charges',M],['rc','Received',M],['rm','Still to receive',M]],'x',true)}
 <h3>Drivers</h3>${T(D.concat(tD),[['n','Driver'],['c','Trips'],['ad','Advances',M],['sa','Salary',M],['pd','Salary paid',M]],'x',true)}
+<h3>Vehicles (trips)</h3>${T(V.concat(tV),[['n','Vehicle'],['c','Trips'],['ch','Charges',M]],'x',true)}
 <h3>Repair</h3><div class="tot"><div><b>${rp.length}</b><span>Repairs</span></div><div><b>${L(sum(rp,'amount'))}</b><span>Total cost</span></div><div><b>${S.vehicles.length}</b><span>Vehicles</span></div></div>
 <h3>Fuel</h3><div class="tot"><div><b>${fu.length}</b><span>Fill-ups</span></div><div><b>${M(sum(fu,'litres'))} L</b><span>Litres</span></div><div><b>${L(sum(fu,'amount'))}</b><span>Total cost</span></div></div><div class="card" id="sf"></div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mo]');if(b){const[y,m]=mo.split('-').map(Number),d=new Date(y,m-1+Number(b.dataset.mo),1);mo=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');render()}});
@@ -290,4 +292,5 @@ $('#rs').addEventListener('click',()=>$('#rf').click());
 $('#rf').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d.companies||!d.drivers)throw 0;if(!confirm('Replace ALL current data with this backup file?'))return;S={...blank(),...d};save();render()}catch(x){alert('This is not a valid backup file.')}e.target.value=''});
 
 boot();
+document.addEventListener('change',e=>{const el=e.target;if(!el.dataset||!el.dataset.hv||!el.value)return;for(const c of S.companies){const h=c.hires.find(x=>x.id==el.dataset.hv);if(h){h.veh=el.value;save();render();return}}});
 </script></body></html>
